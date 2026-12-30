@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fetch API Example</title>
+</head>
+<body>
+
+    <h2>Student Data</h2>
+
+    <button onclick="loadData()">Load Students</button>
+
+    <div id="output"></div>
+
+    <script>
+        function loadData() {
+
+            fetch("https://jsonplaceholder.typicode.com/users")
+            .then(response => response.json())
+
+            .then(data => {
+
+                let result = "";
+
+                data.forEach(student => {
+                    result += `
+                        <p>
+                            <b>Name:</b> ${student.name}<br>
+                            <b>Email:</b> ${student.email}
+                        </p>
+                        <hr>
+                    `;
+                });
+
+                document.getElementById("output").innerHTML = result;
+            })
+
+            .catch(error => {
+                document.getElementById("output").innerHTML =
+                    "Error loading data";
+            });
+        }
+    </script>
+
+</body>
+</html>

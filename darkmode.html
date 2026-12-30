@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dark Light Mode</title>
+</head>
+
+<body id="page">
+
+    <h1>JavaScript DOM Example</h1>
+
+    <p id="msg">Welcome to Web Technology Lab!</p>
+
+    <button id="btn">Change Mode</button>
+
+    <script>
+        let page = document.getElementById("page");
+        let btn = document.getElementById("btn");
+
+        btn.addEventListener("click", function() {
+
+            if (page.style.backgroundColor == "black") {
+                page.style.backgroundColor = "white";
+                page.style.color = "black";
+            }
+            else {
+                page.style.backgroundColor = "black";
+                page.style.color = "white";
+            }
+
+        });
+    </script>
+
+</body>
+</html>

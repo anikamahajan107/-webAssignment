@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+</head>
+<body>
+
+    <h2>Student Form</h2>
+
+    <input type="text" id="name" placeholder="Enter name">
+    <button onclick="saveData()">Submit</button>
+
+    <p id="result"></p>
+
+    <script>
+        function saveData() {
+            let name = document.getElementById("name").value;
+
+            if (name == "") {
+                alert("Please enter your name");
+            }
+            else {
+                localStorage.setItem("student", name);
+
+                document.getElementById("result").innerHTML =
+                "Welcome " + localStorage.getItem("student");
+            }
+        }
+    </script>
+
+</body>
+</html>
+
+
